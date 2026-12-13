@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --bg-obsidian: #070709;
+  --bg-steel: #111216;
+  --border-steel: rgba(255, 255, 255, 0.08);
+  --glass-hud: rgba(17, 18, 22, 0.72);
+  --glass-hud-border: rgba(204, 255, 0, 0.22);
+  --accent-lime: #ccff00;
+  --accent-orange: #ff4d00;
+  --accent-cyan: #00f0ff;
+  --text-primary: #f4f4f6;
+  --text-secondary: #8e929f;
+  --text-body: #a1a5b2;
+
+  --font-display: 'Syne', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--bg-obsidian);
+  }
+}
+
+/* Desktop custom cursor hiding */
+@media (min-width: 1024px) and (pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+/* Typography Hierarchy */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-lab {
+  font-family: var(--font-sans);
+}
+
+.font-mono-lab {
+  font-family: var(--font-mono);
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 5.5vw, 5.65rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 4.5vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.telemetry-badge {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(0.72rem, 0.78vw, 0.85rem);
+  letter-spacing: 0.14em;
+}
+
+/* Surface & HUD Components */
+.surface-steel {
+  background-color: var(--bg-steel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-hud {
+  background-color: rgba(17, 18, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(204, 255, 0, 0.22);
+}
+
+.glass-panel-subtle {
+  background-color: rgba(17, 18, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 3% opacity film grain overlay (pointer-events: none; z-index: 9990) */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Subtle CRT / Lab scanline texture */
+.lab-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Hazard Stripes Pattern */
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 77, 0, 0.16),
+    rgba(255, 77, 0, 0.16) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+.hazard-stripes-lime {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(204, 255, 0, 0.14),
+    rgba(204, 255, 0, 0.14) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* Split-line mask utility */
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Architectural section crosshair tick */
+.corner-crosshair {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.corner-crosshair::before,
+.corner-crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.corner-crosshair::before {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 12px;
+  transform: translateX(-50%);
+}
+
+.corner-crosshair::after {
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ccff00;
+}
